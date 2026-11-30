@@ -8,6 +8,8 @@ const pasos = [
     texto: 'Compramos lotes chicos a productores de Amambay y del sur de Minas Gerais que conocemos por nombre. Probamos cada muestra antes de traerla.',
     dato: 'Lotes de 60 kg',
     foto: 'origen',
+    // Las bayas maduras están arriba a la izquierda del centro
+    encuadre: '40% 30%',
     alt: 'Ramas de cafeto con frutos verdes y rojos',
   },
   {
@@ -15,6 +17,7 @@ const pasos = [
     texto: 'Una vez por semana, en lotes de cinco kilos. Lo que se tuesta el martes se sirve hasta el domingo y no más.',
     dato: '5 kg por tanda',
     foto: 'tostado',
+    encuadre: '50% 40%',
     alt: 'Granos recién tostados girando en el enfriador de la tostadora',
   },
   {
@@ -22,6 +25,8 @@ const pasos = [
     texto: 'Molemos al momento y medimos cada receta. Si un café no salió como tiene que salir, lo hacemos de nuevo.',
     dato: 'Molido al momento',
     foto: 'preparacion',
+    // La taza con el dibujo de la espuma está abajo a la derecha: en el marco 4:3 del celular se cortaba
+    encuadre: '72% 90%',
     alt: 'Café con leche recién servido sobre una mesa de madera',
   },
 ]
@@ -47,6 +52,7 @@ export default function Proceso() {
               alto={1500}
               sizes="(max-width: 720px) 92vw, 42vw"
               className={i === activo ? 'proceso__foto proceso__foto--activa' : 'proceso__foto'}
+              encuadre={p.encuadre}
             />
           ))}
           <p className="proceso__dato" aria-hidden="true">{pasos[activo].dato}</p>
