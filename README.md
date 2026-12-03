@@ -2,7 +2,7 @@
 
 [English below](#english)
 
-Landing page para una cafetería de especialidad **ficticia** del centro de Ciudad del Este (Paraguay), hecha como proyecto de portafolio. Para probar los avisos de reserva: el formulario las manda a una función serverless de Vercel que avisa por Telegram, aunque no haya ninguna PC prendida.
+Es la página de una cafetería **inventada** del centro de Ciudad del Este. La hice para mi portafolio. El formulario de reservas manda un aviso de prueba a Telegram con una función de Vercel, así que no hace falta tener una PC prendida.
 
 **Demo:** https://nativa-cafe.vercel.app
 
@@ -14,20 +14,20 @@ Landing page para una cafetería de especialidad **ficticia** del centro de Ciud
 
 ## Identidad
 
-- **Una sola idea visual fuerte:** un ñandutí dibujado en SVG que se teje al cargar la página, sobre la tierra colorada de Alto Paraná. Es el único momento animado de la portada y se repite, en chico, cuando se confirma una reserva.
-- **Fotos con un tratamiento de color común** (menos saturación y un velo de tierra colorada en luz suave), exportadas a WebP en dos tamaños.
-- **Tipografía:** Gloock para títulos y Hanken Grotesk para el texto.
-- La carta mezcla tres destacados con foto (**chipa en rosca, mbeju y cocido quemado**, la merienda paraguaya) con el resto en formato pizarra, con puntos guía y precios en guaraníes: café de especialidad, cocido, salados (chipa, mbeju, sopa paraguaya, chipa guasu) y dulces (kosereva con queso, dulce de mamón con queso, pastafrola, alfajor de maicena, torta de naranja).
-- **El tereré no está en la carta:** en Paraguay se toma en casa, en la calle o en la ronda, no se compra en una cafetería. La página lo menciona como lo haría un local de acá: "¿Trajiste tu termo? Te lo cargamos con hielo".
+- **El ñandutí:** lo dibujé en SVG y se teje al cargar la página, sobre el color de la tierra colorada de Alto Paraná. Es lo único que se mueve en la portada. Vuelve a aparecer, más chico, cuando mandás una reserva.
+- **Fotos:** todas tienen el mismo tratamiento de color (menos saturación y un tono de tierra colorada). Están en WebP, en dos tamaños.
+- **Letras:** Gloock para los títulos y Hanken Grotesk para el texto.
+- **La carta:** arriba van tres destacados con foto (chipa en rosca, mbeju y flat white). Abajo está el resto, como en una pizarra, con precios en guaraníes: café, cocido, salados y dulces de acá (sopa paraguaya, chipa guasu, kosereva con queso, pastafrola y otros).
+- **No vendemos tereré:** acá el tereré se toma en casa o en la ronda, no se compra en un café. Por eso la página dice lo que diría un local de acá: "¿Trajiste tu termo? Te lo cargamos con hielo".
 
-## Qué incluye
+## Qué tiene
 
-- **Del grano a la taza:** el proceso en tres pasos (origen, tostado los martes, preparación), con **una sola foto grande que cambia según el paso** que se mira (mouse, foco de teclado o toque). Así no se repite otra grilla de tres fotos justo después de los destacados de la carta. Va numerado porque es una secuencia real.
+- **Del grano a la taza:** tres pasos (origen, tostado los martes y la taza) y una sola foto grande que cambia según el paso que elegís, con el mouse, el teclado o el dedo. Así no hay otra fila de tres fotos justo después de la carta. Va numerado porque es un orden real.
 
   ![Del grano a la taza: una foto grande y los tres pasos al costado](docs/capturas/proceso-escritorio.webp)
-- **Reservas:** turnos cada 30 minutos de 07:00 a 19:30 como botones agrupados por mañana, mediodía y tarde; contador − / + para las personas; validación propia con mensajes accesibles y foco en el primer error. Si el envío falla, el aviso permite volver a intentar.
-- **Visitanos:** dirección, horarios en tabla, mapa de OpenStreetMap del microcentro.
-- Responsive real, foco de teclado visible, `prefers-reduced-motion`, meta tags e imagen Open Graph propia.
+- **Reservas:** horarios cada 30 minutos, de 07:00 a 19:30, como botones separados en mañana, mediodía y tarde. Las personas se eligen con − y +. Si falta un dato, el mensaje dice qué corregir y el foco va a ese campo. Si el envío falla, te pide probar de nuevo.
+- **Dónde queda:** horarios en una tabla y un mapa de OpenStreetMap del microcentro.
+- Se ve bien en el celular, el foco del teclado se ve, respeta `prefers-reduced-motion` y tiene imagen propia para compartir en redes.
 
 ## Reservas: arquitectura
 
@@ -110,15 +110,15 @@ Hecho por [William Zarza](https://github.com/williamzarza2003).
 
 ## English
 
-**Nativa Café** is a landing page for a **fictional** specialty coffee shop in downtown Ciudad del Este, Paraguay, built as a portfolio project. Bookings are real: the form posts to a Vercel serverless function that notifies the shop on Telegram, with no computer needing to be on.
+**Nativa Café** is the page of a **made-up** café in downtown Ciudad del Este, Paraguay. I made it for my portfolio. The booking form sends a test alert to Telegram with a Vercel function, so no computer needs to be on.
 
 - **Live demo:** https://nativa-cafe.vercel.app
-- **A believable Paraguayan menu:** the featured items are the classic Paraguayan *merienda* — ring-shaped *chipa*, *mbeju* and *cocido quemado* (yerba mate toasted with sugar and an ember, then boiled with milk) — plus savory and sweet local staples. Tereré is intentionally not sold: in Paraguay it is shared at home or with friends, so the café just offers free ice for your thermos. Stock photo sites only had Brazilian *pão de queijo* labeled as chipa, so these three photos come from Wikimedia Commons (CC0 and CC BY-SA 4.0, credited above).
-- **Identity:** a ñandutí (traditional Paraguayan lace) drawn in SVG that weaves itself over the red earth of Alto Paraná; it is the page's single animated moment and returns, small, when a booking is confirmed. Photos share one color treatment. Gloock + Hanken Grotesk.
-- **"From bean to cup":** one large photo that changes with the step you hover, focus or tap, instead of a second three-photo grid.
-- **Bookings:** 30-minute time slots as buttons, a −/+ guest counter, accessible validation with focus on the first error, and an error message with a retry instruction.
-- **Architecture:** `POST /api/reservas` → the function re-validates on the server with the same `validateReservation` used in the browser (using Paraguay's date, since the server runs in UTC), drops bots with a honeypot field, notifies Telegram, and forwards to n8n in parallel with a short timeout. If n8n is down the test notification can still be delivered through Telegram; if no channel is reached it returns `502` and the site asks the visitor to retry.
-- **Environment variables (Vercel):** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, optional `N8N_WEBHOOK_URL`.
+- **Menu:** it has food from here: *chipa* (cheese bread in a ring), *mbeju* and *cocido quemado* (yerba mate burned with sugar and an ember, then boiled with milk). The café does not sell tereré, because people drink it at home or with friends. It gives free ice for your thermos. The free photo sites only had Brazilian *pão de queijo* called chipa, so the food photos are from Wikimedia Commons (credits above).
+- **Look:** a ñandutí (Paraguayan lace) made in SVG. It weaves itself when the page loads, on a red soil color. It is the only animation on the first screen, and it comes back small when you send a booking. Fonts: Gloock and Hanken Grotesk.
+- **From bean to cup:** one big photo that changes with the step you choose.
+- **Bookings:** time slots every 30 minutes, a − / + button for people, and error messages that say what to fix. If sending fails, it asks you to try again.
+- **How bookings work:** the form sends `POST /api/reservas`. The function checks the data again with the same `validateReservation` as the browser. It uses the date in Paraguay, because the server runs in UTC. A hidden field stops bots. Then it sends the alert to Telegram and, at the same time, to n8n with a short time limit. If n8n does not answer, Telegram is enough. If nothing works, it returns `502` and the page asks you to try again.
+- **Environment variables (Vercel):** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and `N8N_WEBHOOK_URL` (optional).
 - **Stack:** React 19, TypeScript, Vite, plain CSS, Vercel Functions, Telegram Bot API, n8n, Vitest.
 
-Run it: `npm install`, `npm run dev`; tests with `npm test`. Photos from Unsplash and Wikimedia Commons (credits above). Map © OpenStreetMap contributors.
+To run it: `npm install` and `npm run dev`. Tests: `npm test`. Photos from Unsplash and Wikimedia Commons (credits above). Map © OpenStreetMap contributors.

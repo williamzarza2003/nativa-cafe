@@ -4,7 +4,7 @@ const links = [
   { href: '#menu', label: 'Carta' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#reservas', label: 'Reservas' },
-  { href: '#visitanos', label: 'Visitanos' },
+  { href: '#visitanos', label: 'Dónde queda' },
 ]
 
 export default function Header() {

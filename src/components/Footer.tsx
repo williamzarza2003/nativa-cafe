@@ -5,13 +5,13 @@ export default function Footer() {
         <div className="footer__marca">
           <img src="/favicon.svg" alt="" width={56} height={56} loading="lazy" />
           <p className="footer__nombre">Nativa</p>
-          <p className="footer__lema">Café de especialidad, chipa y cocido quemado en el centro de Ciudad del Este.</p>
+          <p className="footer__lema">Café, chipa y cocido quemado en el centro de CDE.</p>
         </div>
 
         <div className="footer__grid">
           <div>
             <h2 className="footer__titulo">Dónde</h2>
-            <p>Zona de referencia: microcentro</p>
+            <p>Microcentro</p>
             <p>Ciudad del Este, Alto Paraná</p>
           </div>
           <div>

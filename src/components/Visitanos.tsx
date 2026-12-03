@@ -14,13 +14,13 @@ export default function Visitanos() {
     <section id="visitanos" className="section visitanos" aria-labelledby="titulo-visitanos">
       <div className="container visitanos__layout">
         <div>
-          <h2 id="titulo-visitanos">Ubicación del concepto</h2>
+          <h2 id="titulo-visitanos">Dónde queda</h2>
           <address className="visitanos__direccion">
-            Zona del microcentro
+            Microcentro
             <br />
-            Centro, Ciudad del Este
+            Ciudad del Este
           </address>
-          <p className="visitanos__ayuda">El mapa muestra la zona que elegí para imaginar la cafetería.</p>
+          <p className="visitanos__ayuda">El local es inventado. El mapa marca la zona del microcentro donde lo imaginé.</p>
 
           <table className="horarios">
             <caption className="sr-only">Horarios de atención y del horno</caption>

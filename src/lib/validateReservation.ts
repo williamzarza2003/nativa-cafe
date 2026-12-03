@@ -16,14 +16,14 @@ export function validateReservation(data: ReservationData, today: Date = new Dat
 
   if (data.name.trim().length < 3) errors.name = 'Ingresá tu nombre completo.'
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.email = 'Ingresá un email válido.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.email = 'Revisá el correo. Tiene que ser como nombre@gmail.com.'
 
   if (!data.date) {
     errors.date = 'Elegí una fecha.'
   } else {
     const chosen = new Date(data.date + 'T00:00:00')
     const start = new Date(today.getFullYear(), today.getMonth(), today.getDate())
-    if (chosen < start) errors.date = 'La fecha no puede ser anterior a hoy.'
+    if (chosen < start) errors.date = 'Elegí hoy o un día que viene.'
   }
 
   if (!data.time) {
@@ -34,7 +34,7 @@ export function validateReservation(data: ReservationData, today: Date = new Dat
   }
 
   if (!Number.isInteger(data.people) || data.people < 1 || data.people > 10) {
-    errors.people = 'Entre 1 y 10 personas (grupos más grandes, escribinos).'
+    errors.people = 'Elegí entre 1 y 10 personas.'
   }
 
   return errors

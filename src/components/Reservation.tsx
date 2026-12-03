@@ -106,17 +106,17 @@ export default function Reservation() {
     <section id="reservas" className="section reserve">
       <div className="container reservation">
         <div className="reservation__intro">
-          <h2>Probá el formulario de reservas</h2>
+          <h2>Reservá tu mesa</h2>
           <p>
-            Elegí día, hora y cantidad de personas. Usá un nombre y un correo de prueba.
+            Elegí el día, la hora y cuántos son. Podés usar un nombre y un correo inventados.
           </p>
-          <p className="reservation__small">El formulario envía un aviso de prueba. Nativa es una cafetería ficticia.</p>
+          <p className="reservation__small">Nativa no existe: la reserva solo manda un aviso de prueba.</p>
         </div>
 
         {sent ? (
           <div className="confirm" role="status" ref={confirmRef} tabIndex={-1}>
             <Nanduti className="confirm__nanduti" />
-            <h3>Solicitud de prueba enviada</h3>
+            <h3>Listo, llegó tu reserva de prueba</h3>
             <p>
               Elegiste el <strong>{fechaLarga(sent.date)}</strong> a las <strong>{sent.time}</strong>,{' '}
               {sent.people === 1 ? 'para vos solo' : <>para <strong>{sent.people} personas</strong></>}.
@@ -193,12 +193,12 @@ export default function Reservation() {
             {sendError && (
               <div className="aviso-error" role="alert">
                 <p>
-                  No pudimos enviar la solicitud. Revisá tu conexión y probá de nuevo.
+                  No se pudo mandar la reserva. Fijate si tenés internet y tocá el botón otra vez.
                 </p>
               </div>
             )}
             <button type="submit" className="btn btn--sun" disabled={sending}>
-              {sending ? 'Enviando solicitud…' : 'Enviar solicitud de prueba'}
+              {sending ? 'Mandando…' : 'Mandar reserva de prueba'}
             </button>
           </form>
         )}

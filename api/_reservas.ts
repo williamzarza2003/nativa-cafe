@@ -108,7 +108,7 @@ export async function procesarReserva(cuerpo: unknown, env: Entorno, f: Fetch = 
   }
 
   if (!env.TELEGRAM_BOT_TOKEN && !env.N8N_WEBHOOK_URL) {
-    return { status: 503, body: { ok: false, error: 'Las reservas online no están configuradas todavía. Reservá por WhatsApp.' } }
+    return { status: 503, body: { ok: false, error: 'Las reservas todavía no están configuradas. Probá más tarde.' } }
   }
 
   // Telegram primero (es el aviso que siempre funciona), después n8n en paralelo con timeout corto
@@ -116,7 +116,7 @@ export async function procesarReserva(cuerpo: unknown, env: Entorno, f: Fetch = 
   const canales = [telegram && 'telegram', n8n && 'n8n'].filter(Boolean) as string[]
 
   if (canales.length === 0) {
-    return { status: 502, body: { ok: false, error: 'No pudimos avisar al café. Probá de nuevo en un momento o reservá por WhatsApp.' } }
+    return { status: 502, body: { ok: false, error: 'No se pudo mandar el aviso. Probá de nuevo en un rato.' } }
   }
   return { status: 200, body: { ok: true, canales } }
 }

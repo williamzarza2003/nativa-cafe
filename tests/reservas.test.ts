@@ -45,7 +45,7 @@ describe('procesarReserva', () => {
     expect(r.body).toEqual({ ok: true, canales: ['telegram'] })
   }, 10_000)
 
-  it('si no llega por ningún canal responde 502 para ofrecer WhatsApp', async () => {
+  it('si no llega por ningún canal responde 502 para pedir que se intente de nuevo', async () => {
     const { f } = fetchFalso({ telegram: 500, n8n: 500 })
     const r = await procesarReserva(valida, env, f, AHORA)
     expect(r.status).toBe(502)
