@@ -5,22 +5,22 @@ import Foto from './Foto.tsx'
 const pasos = [
   {
     titulo: 'Origen',
-    texto: 'El café empieza en el fruto del cafeto. De ahí salen los granos que se secan antes de tostarlos.',
+    texto: 'El grano sale del fruto del cafeto. Se seca antes de llegar a la tostadora.',
     foto: 'origen',
     // Las bayas maduras están arriba a la izquierda del centro
     encuadre: '40% 30%',
     alt: 'Ramas de cafeto con frutos verdes y rojos',
   },
   {
-    titulo: 'Tostado',
-    texto: 'Al tostarse, los granos cambian de color y ganan aroma. Después se enfrían antes de molerlos.',
+    titulo: 'Tostado los martes',
+    texto: 'Tostamos una vez por semana. El grano cambia de color, toma aroma y después se enfría.',
     foto: 'tostado',
     encuadre: '50% 40%',
     alt: 'Granos recién tostados girando en el enfriador de la tostadora',
   },
   {
     titulo: 'En tu taza',
-    texto: 'El café recién molido se prepara con agua caliente. Para servirlo con leche, se agrega la leche al final.',
+    texto: 'Lo molemos en el momento. Si lo querés con leche, la leche va al final.',
     foto: 'preparacion',
     // La taza con el dibujo de la espuma está abajo a la derecha: en el marco 4:3 del celular se cortaba
     encuadre: '72% 90%',

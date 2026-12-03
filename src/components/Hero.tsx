@@ -5,9 +5,9 @@ export default function Hero() {
     <section id="inicio" className="hero">
       <div className="container hero__grid">
         <div className="hero__text">
-          <h1>Café, chipa y mbeju en Ciudad del Este</h1>
+          <h1>Café, chipa y mbeju en CDE</h1>
           <p className="hero__lead">
-            Una cafetería ficticia con carta en guaraníes y una demo de reservas.
+            Chipa caliente cada media hora y cocido quemado para la merienda.
           </p>
           <div className="hero__actions">
             <a href="#reservas" className="btn btn--sun">Probar una reserva</a>
@@ -20,7 +20,7 @@ export default function Hero() {
         <ul className="container">
           <li><strong>Todos los días</strong> de 7 a 20 h</li>
           <li><strong>Centro de Ciudad del Este</strong></li>
-          <li><strong>Proyecto de portafolio</strong></li>
+          <li><strong>Local inventado</strong>, es una demo</li>
         </ul>
       </div>
     </section>

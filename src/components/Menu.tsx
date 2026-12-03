@@ -18,10 +18,10 @@ export default function Menu() {
       <div className="container">
         <header className="menu__intro">
           <h2>La carta</h2>
-          <p>Café, chipa y mbeju para la merienda. Los precios están en guaraníes.</p>
+          <p>Precios en guaraníes. El café de filtro cambia cada semana.</p>
         </header>
 
-        <ul className="destacados" aria-label="Destacados de la carta">
+        <ul className="destacados" aria-label="Lo más pedido">
           {destacados.map((d) => {
             const item = menu.find((m) => m.id === d.id)!
             return (
