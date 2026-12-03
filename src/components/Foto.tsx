@@ -8,10 +8,12 @@ interface Props {
   sizes: string
   className?: string
   prioridad?: boolean
+  /** object-position: qué parte de la foto se conserva cuando el marco la recorta */
+  encuadre?: string
 }
 
 /** Foto con el tratamiento de color de Nativa, en WebP y con dos tamaños. */
-export default function Foto({ nombre, alt, ancho, alto, sizes, className = '', prioridad = false }: Props) {
+export default function Foto({ nombre, alt, ancho, alto, sizes, className = '', prioridad = false, encuadre }: Props) {
   return (
     <img
       className={`foto ${className}`}
@@ -23,6 +25,7 @@ export default function Foto({ nombre, alt, ancho, alto, sizes, className = '', 
       alt={alt}
       loading={prioridad ? 'eager' : 'lazy'}
       decoding="async"
+      style={encuadre ? { objectPosition: encuadre } : undefined}
     />
   )
 }

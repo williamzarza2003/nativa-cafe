@@ -5,23 +5,25 @@ import Foto from './Foto.tsx'
 const pasos = [
   {
     titulo: 'Origen',
-    texto: 'Compramos lotes chicos a productores de Amambay y del sur de Minas Gerais que conocemos por nombre. Probamos cada muestra antes de traerla.',
-    dato: 'Lotes de 60 kg',
+    texto: 'El café empieza en el fruto del cafeto. De ahí salen los granos que se secan antes de tostarlos.',
     foto: 'origen',
+    // Las bayas maduras están arriba a la izquierda del centro
+    encuadre: '40% 30%',
     alt: 'Ramas de cafeto con frutos verdes y rojos',
   },
   {
-    titulo: 'Tostado los martes',
-    texto: 'Una vez por semana, en lotes de cinco kilos. Lo que se tuesta el martes se sirve hasta el domingo y no más.',
-    dato: '5 kg por tanda',
+    titulo: 'Tostado',
+    texto: 'Al tostarse, los granos cambian de color y ganan aroma. Después se enfrían antes de molerlos.',
     foto: 'tostado',
+    encuadre: '50% 40%',
     alt: 'Granos recién tostados girando en el enfriador de la tostadora',
   },
   {
     titulo: 'En tu taza',
-    texto: 'Molemos al momento y medimos cada receta. Si un café no salió como tiene que salir, lo hacemos de nuevo.',
-    dato: 'Molido al momento',
+    texto: 'El café recién molido se prepara con agua caliente. Para servirlo con leche, se agrega la leche al final.',
     foto: 'preparacion',
+    // La taza con el dibujo de la espuma está abajo a la derecha: en el marco 4:3 del celular se cortaba
+    encuadre: '72% 90%',
     alt: 'Café con leche recién servido sobre una mesa de madera',
   },
 ]
@@ -47,14 +49,14 @@ export default function Proceso() {
               alto={1500}
               sizes="(max-width: 720px) 92vw, 42vw"
               className={i === activo ? 'proceso__foto proceso__foto--activa' : 'proceso__foto'}
+              encuadre={p.encuadre}
             />
           ))}
-          <p className="proceso__dato" aria-hidden="true">{pasos[activo].dato}</p>
         </div>
 
         <div className="proceso__texto">
           <h2 id="titulo-proceso">Del grano a la taza</h2>
-          <p className="proceso__bajada">Tres pasos, una semana. Elegí uno para verlo.</p>
+          <p className="proceso__bajada">Elegí un paso para ver la foto.</p>
           <ol className="pasos">
             {pasos.map((p, i) => (
               <li key={p.titulo} className={i === activo ? 'paso paso--activo' : 'paso'}>
