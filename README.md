@@ -2,7 +2,7 @@
 
 [English below](#english)
 
-Landing page para una cafetería de especialidad **ficticia** del centro de Ciudad del Este (Paraguay), hecha como proyecto de portafolio. Las reservas llegan de verdad: el formulario las manda a una función serverless de Vercel que avisa por Telegram, aunque no haya ninguna PC prendida.
+Landing page para una cafetería de especialidad **ficticia** del centro de Ciudad del Este (Paraguay), hecha como proyecto de portafolio. Para probar los avisos de reserva: el formulario las manda a una función serverless de Vercel que avisa por Telegram, aunque no haya ninguna PC prendida.
 
 **Demo:** https://nativa-cafe.vercel.app
 
@@ -10,7 +10,7 @@ Landing page para una cafetería de especialidad **ficticia** del centro de Ciud
 
 | Celular | Reserva confirmada | Si el envío falla |
 | --- | --- | --- |
-| ![Portada en el celular](docs/capturas/portada-celular.webp) | ![Confirmación con un ñandutí tejiéndose](docs/capturas/reserva-confirmada-celular.webp) | ![Aviso de error con botón para reservar por WhatsApp](docs/capturas/reserva-error-celular.webp) |
+| ![Portada en el celular](docs/capturas/portada-celular.webp) | ![Confirmación con un ñandutí tejiéndose](docs/capturas/reserva-confirmada-celular.webp) | ![Aviso de error de la versión anterior](docs/capturas/reserva-error-celular.webp) |
 
 ## Identidad
 
@@ -25,8 +25,8 @@ Landing page para una cafetería de especialidad **ficticia** del centro de Ciud
 - **Del grano a la taza:** el proceso en tres pasos (origen, tostado los martes, preparación), con **una sola foto grande que cambia según el paso** que se mira (mouse, foco de teclado o toque). Así no se repite otra grilla de tres fotos justo después de los destacados de la carta. Va numerado porque es una secuencia real.
 
   ![Del grano a la taza: una foto grande y los tres pasos al costado](docs/capturas/proceso-escritorio.webp)
-- **Reservas:** turnos cada 30 minutos de 07:00 a 19:30 como botones agrupados por mañana, mediodía y tarde; contador − / + para las personas; validación propia con mensajes accesibles y foco en el primer error. Si el envío falla, el aviso ofrece reservar por WhatsApp con el mensaje ya armado.
-- **Visitanos:** dirección, horarios en tabla, mapa de OpenStreetMap del microcentro y botones de WhatsApp e Instagram.
+- **Reservas:** turnos cada 30 minutos de 07:00 a 19:30 como botones agrupados por mañana, mediodía y tarde; contador − / + para las personas; validación propia con mensajes accesibles y foco en el primer error. Si el envío falla, el aviso permite volver a intentar.
+- **Visitanos:** dirección, horarios en tabla, mapa de OpenStreetMap del microcentro.
 - Responsive real, foco de teclado visible, `prefers-reduced-motion`, meta tags e imagen Open Graph propia.
 
 ## Reservas: arquitectura
@@ -43,13 +43,13 @@ flowchart LR
 2. La función (`api/reservas.ts`, lógica en `api/_reservas.ts`) **vuelve a validar en el servidor** con la misma función `validateReservation`, tomando el "hoy" de Paraguay (el servidor corre en UTC). Nunca confía en los tipos que manda el navegador, y un campo trampa invisible descarta a los bots.
 3. Avisa al local por **Telegram** con la Bot API.
 4. En paralelo intenta reenviar la reserva a **n8n** (opcional) con un timeout corto. Si n8n no responde, la reserva queda confirmada igual por Telegram. El flujo de n8n está en **[reservas-n8n](https://github.com/williamzarza2003/reservas-n8n)**.
-5. Si no llegó por ningún canal, responde `502` y el sitio ofrece **reservar por WhatsApp** con el mensaje armado.
+5. Si no llegó por ningún canal, responde `502` y el sitio muestra cómo volver a intentar.
 
 | Respuesta | Cuándo | Qué ve la persona |
 | --- | --- | --- |
 | `200` | Llegó por Telegram, por n8n o por los dos | Confirmación con el ñandutí |
 | `422` | Algún dato no pasa la validación del servidor | Se marca el campo y el foco va ahí |
-| `502` / `503` | No llegó a ningún canal o falta configurar | Aviso con "Reservar por WhatsApp" |
+| `502` / `503` | No llegó a ningún canal o falta configurar | Aviso para volver a intentar |
 
 **Variables de entorno** (Vercel › Settings › Environment Variables; nunca en el repositorio):
 
@@ -100,7 +100,7 @@ docs/capturas/  capturas para este README
 | Frutos de café en la planta | [Eduardo Gorghetto](https://unsplash.com/@egorghetto) |
 | Granos en la tostadora | [Ichsan Chairul](https://unsplash.com/@__humanbean) |
 | Café servido en la mesa | [Harris Vo](https://unsplash.com/@hoanvokim) |
-| Barista detrás del mostrador | [Oksana Demenko](https://unsplash.com/@_kseniademenko) |
+| Imagen ilustrativa del local / Illustrative shop image | OpenAI ImageGen, generada para esta demo / generated for this demo |
 
 Mapa: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
@@ -116,8 +116,8 @@ Hecho por [William Zarza](https://github.com/williamzarza2003).
 - **A believable Paraguayan menu:** the featured items are the classic Paraguayan *merienda* — ring-shaped *chipa*, *mbeju* and *cocido quemado* (yerba mate toasted with sugar and an ember, then boiled with milk) — plus savory and sweet local staples. Tereré is intentionally not sold: in Paraguay it is shared at home or with friends, so the café just offers free ice for your thermos. Stock photo sites only had Brazilian *pão de queijo* labeled as chipa, so these three photos come from Wikimedia Commons (CC0 and CC BY-SA 4.0, credited above).
 - **Identity:** a ñandutí (traditional Paraguayan lace) drawn in SVG that weaves itself over the red earth of Alto Paraná; it is the page's single animated moment and returns, small, when a booking is confirmed. Photos share one color treatment. Gloock + Hanken Grotesk.
 - **"From bean to cup":** one large photo that changes with the step you hover, focus or tap, instead of a second three-photo grid.
-- **Bookings:** 30-minute time slots as buttons, a −/+ guest counter, accessible validation with focus on the first error, and a WhatsApp fallback with the message pre-filled.
-- **Architecture:** `POST /api/reservas` → the function re-validates on the server with the same `validateReservation` used in the browser (using Paraguay's date, since the server runs in UTC), drops bots with a honeypot field, notifies Telegram, and forwards to n8n in parallel with a short timeout. If n8n is down the booking is still confirmed; if no channel is reached it returns `502` and the site offers WhatsApp.
+- **Bookings:** 30-minute time slots as buttons, a −/+ guest counter, accessible validation with focus on the first error, and an error message with a retry instruction.
+- **Architecture:** `POST /api/reservas` → the function re-validates on the server with the same `validateReservation` used in the browser (using Paraguay's date, since the server runs in UTC), drops bots with a honeypot field, notifies Telegram, and forwards to n8n in parallel with a short timeout. If n8n is down the test notification can still be delivered through Telegram; if no channel is reached it returns `502` and the site asks the visitor to retry.
 - **Environment variables (Vercel):** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, optional `N8N_WEBHOOK_URL`.
 - **Stack:** React 19, TypeScript, Vite, plain CSS, Vercel Functions, Telegram Bot API, n8n, Vitest.
 

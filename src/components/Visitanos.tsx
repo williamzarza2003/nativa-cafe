@@ -14,13 +14,13 @@ export default function Visitanos() {
     <section id="visitanos" className="section visitanos" aria-labelledby="titulo-visitanos">
       <div className="container visitanos__layout">
         <div>
-          <h2 id="titulo-visitanos">Visitanos</h2>
+          <h2 id="titulo-visitanos">Ubicación del concepto</h2>
           <address className="visitanos__direccion">
-            Av. Ficticia 1234, casi Pampliega
+            Zona del microcentro
             <br />
             Centro, Ciudad del Este
           </address>
-          <p className="visitanos__ayuda">En pleno microcentro, a media cuadra de la avenida San Blas. Hay estacionamiento en la cuadra y bicicletero en la vereda.</p>
+          <p className="visitanos__ayuda">El mapa muestra la zona que elegí para imaginar la cafetería.</p>
 
           <table className="horarios">
             <caption className="sr-only">Horarios de atención y del horno</caption>
@@ -33,21 +33,11 @@ export default function Visitanos() {
               ))}
             </tbody>
           </table>
-
-          <div className="visitanos__acciones">
-            <a className="btn btn--whatsapp" href="https://wa.me/595981000000" target="_blank" rel="noreferrer">
-              Escribinos por WhatsApp
-            </a>
-            <a className="btn btn--outline" href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-              Instagram
-            </a>
-          </div>
-          <p className="note">WhatsApp +595 981 000 000 (número de demo)</p>
         </div>
 
         <figure className="mapa">
           <iframe
-            title="Mapa del centro de Ciudad del Este con la ubicación de Nativa Café"
+            title="Mapa de referencia del centro de Ciudad del Este"
             src={MAPA}
             loading="lazy"
             referrerPolicy="no-referrer"

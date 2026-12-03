@@ -33,7 +33,7 @@ export default function Header() {
             </a>
           ))}
           <a href="#reservas" className="btn btn--small btn--earth" onClick={() => setOpen(false)}>
-            Reservar
+            Probar reserva
           </a>
         </nav>
       </div>

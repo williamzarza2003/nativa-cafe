@@ -4,7 +4,6 @@ import Nanduti from './Nanduti.tsx'
 
 // Función serverless de Vercel (api/reservas.ts): avisa por Telegram y reenvía a n8n si está prendido
 const API_RESERVAS = '/api/reservas'
-const WHATSAPP = '595981000000' // número ficticio de la demo
 const MIN_PERSONAS = 1
 const MAX_PERSONAS = 10
 
@@ -103,35 +102,26 @@ export default function Reservation() {
     'aria-describedby': errors[key] ? `${key}-error` : undefined,
   })
 
-  const mensajeWhatsApp = encodeURIComponent(
-    `Hola, quiero reservar una mesa para ${data.people} ${data.people === 1 ? 'persona' : 'personas'}` +
-      (data.date ? ` el ${fechaLarga(data.date)}` : '') +
-      (data.time ? ` a las ${data.time}` : '') +
-      (data.name ? `. Soy ${data.name}.` : '.'),
-  )
-
   return (
     <section id="reservas" className="section reserve">
       <div className="container reservation">
         <div className="reservation__intro">
-          <h2>Reservá tu mesa</h2>
+          <h2>Probá el formulario de reservas</h2>
           <p>
-            Para grupos o para asegurarte un lugar en la galería los fines de semana.
-            Te confirmamos por email el mismo día.
+            Elegí día, hora y cantidad de personas. Usá un nombre y un correo de prueba.
           </p>
-          <p className="reservation__small">Grupos de más de 10 personas: escribinos a hola@nativacafe.example.</p>
+          <p className="reservation__small">El formulario envía un aviso de prueba. Nativa es una cafetería ficticia.</p>
         </div>
 
         {sent ? (
           <div className="confirm" role="status" ref={confirmRef} tabIndex={-1}>
             <Nanduti className="confirm__nanduti" />
-            <h3>Mesa reservada, {sent.name.split(' ')[0]}.</h3>
+            <h3>Solicitud de prueba enviada</h3>
             <p>
-              Te esperamos el <strong>{fechaLarga(sent.date)}</strong> a las <strong>{sent.time}</strong>,{' '}
+              Elegiste el <strong>{fechaLarga(sent.date)}</strong> a las <strong>{sent.time}</strong>,{' '}
               {sent.people === 1 ? 'para vos solo' : <>para <strong>{sent.people} personas</strong></>}.
-              Te escribimos a {sent.email} para confirmar.
             </p>
-            <button className="btn btn--outline" onClick={() => setSent(null)}>Hacer otra reserva</button>
+            <button className="btn btn--outline" onClick={() => setSent(null)}>Hacer otra prueba</button>
           </div>
         ) : (
           <form className="form" onSubmit={submit} noValidate>
@@ -203,16 +193,12 @@ export default function Reservation() {
             {sendError && (
               <div className="aviso-error" role="alert">
                 <p>
-                  <strong>No pudimos enviar la reserva.</strong> Puede ser la conexión o que el sistema esté
-                  caído un momento. Probá de nuevo o reservá por WhatsApp: el mensaje ya va con tus datos.
+                  No pudimos enviar la solicitud. Revisá tu conexión y probá de nuevo.
                 </p>
-                <a className="btn btn--whatsapp" href={`https://wa.me/${WHATSAPP}?text=${mensajeWhatsApp}`} target="_blank" rel="noreferrer">
-                  Reservar por WhatsApp
-                </a>
               </div>
             )}
             <button type="submit" className="btn btn--sun" disabled={sending}>
-              {sending ? 'Enviando reserva…' : 'Reservar mesa'}
+              {sending ? 'Enviando solicitud…' : 'Enviar solicitud de prueba'}
             </button>
           </form>
         )}

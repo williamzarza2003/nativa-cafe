@@ -5,13 +5,12 @@ export default function Hero() {
     <section id="inicio" className="hero">
       <div className="container hero__grid">
         <div className="hero__text">
-          <h1>Café de especialidad, tostado acá en Ciudad del Este.</h1>
+          <h1>Café, chipa y mbeju en Ciudad del Este</h1>
           <p className="hero__lead">
-            Granos de pequeños productores, chipa que sale del horno a las siete
-            y cocido quemado con mbeju para la merienda.
+            Una cafetería ficticia con carta en guaraníes y una demo de reservas.
           </p>
           <div className="hero__actions">
-            <a href="#reservas" className="btn btn--sun">Reservar mesa</a>
+            <a href="#reservas" className="btn btn--sun">Probar una reserva</a>
             <a href="#menu" className="link-light">Ver la carta</a>
           </div>
         </div>
@@ -20,8 +19,8 @@ export default function Hero() {
       <div className="hero__info">
         <ul className="container">
           <li><strong>Todos los días</strong> de 7 a 20 h</li>
-          <li><strong>Av. Ficticia 1234</strong>, Centro</li>
-          <li><strong>Wi-Fi y enchufes</strong> en cada mesa</li>
+          <li><strong>Centro de Ciudad del Este</strong></li>
+          <li><strong>Proyecto de portafolio</strong></li>
         </ul>
       </div>
     </section>

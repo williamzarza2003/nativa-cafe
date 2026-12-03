@@ -11,18 +11,13 @@ export default function Footer() {
         <div className="footer__grid">
           <div>
             <h2 className="footer__titulo">Dónde</h2>
-            <p>Av. Ficticia 1234, Centro</p>
+            <p>Zona de referencia: microcentro</p>
             <p>Ciudad del Este, Alto Paraná</p>
           </div>
           <div>
             <h2 className="footer__titulo">Cuándo</h2>
             <p>Todos los días, de 7 a 20 h</p>
             <p>Feriados incluidos</p>
-          </div>
-          <div>
-            <h2 className="footer__titulo">Hablemos</h2>
-            <p><a href="https://wa.me/595981000000">WhatsApp</a> · <a href="https://www.instagram.com/">Instagram</a></p>
-            <p><a href="mailto:hola@nativacafe.example">hola@nativacafe.example</a></p>
           </div>
         </div>
 
@@ -31,7 +26,7 @@ export default function Footer() {
           <p>
             Diseño y desarrollo de{' '}
             <a href="https://github.com/williamzarza2003" target="_blank" rel="noreferrer">William Zarza</a>.
-            Las reservas llegan a Telegram con una función de Vercel. Fotos de Unsplash y Wikimedia Commons.
+            Fotos de Unsplash y Wikimedia Commons. Imagen del local generada para la demo.
           </p>
         </div>
       </div>
